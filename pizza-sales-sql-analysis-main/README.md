@@ -1,6 +1,6 @@
 # Pizza Sales SQL Data Analysis & Business Intelligence
 
-**Author:** Adarsh Vardhan  
+**Author:** ANUJ NAMDEO
 **Tools Used:** MySQL, Relational Database Modeling, Advanced SQL Analytics  
 
 ## Project Objective
