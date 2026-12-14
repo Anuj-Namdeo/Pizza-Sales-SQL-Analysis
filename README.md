@@ -1,40 +1,228 @@
-Pizza Sales SQL Data Analysis & Business Intelligence
+# Pizza Sales Analysis Using SQL
 
+### Extracting Business Insights from Transactional Sales Data Using MySQL
 
-Author: ANUJ NAMDEO Tools Used: MySQL, Relational Database Modeling, Advanced SQL Analytics
+**Author:** Anuj Namdeo  
+**GitHub:** [Anuj-Namdeo](https://github.com/Anuj-Namdeo)
 
-Project Objective
-The goal of this project was to analyze a full year of sales transactions from a pizza restaurant to uncover operational bottlenecks, optimize menu offerings, and perform financial modeling. Using a custom-built relational database, I implemented a complete progression of SQL queries—ranging from foundational aggregations to expert-level market basket analysis and dynamic pricing simulations—to extract data-driven business insights.
+---
 
-Database Schema
-The project is built on a normalized relational database consisting of four interconnected tables:
+## Overview
 
-orders: Contains order IDs, dates, and timestamps for every transaction.
-order_details: Relational mapping table linking orders to specific pizzas and quantities.
-pizzas: Contains individual pizza variants, sizes, and pricing.
-pizza_types: Contains overarching product categories, names, and ingredient lists.
-Comprehensive Query Breakdown & Tasks Solved
-Basic Tier
-Total Orders: Retrieved the total number of orders placed (21,350 unique orders).
-Total Revenue: Calculated the total revenue generated from all pizza sales ($817,860.05).
-Highest-Priced Pizza: Identified the most expensive item on the menu (The Greek Pizza at $35.95).
-Most Common Size: Determined that size L (Large) is the most frequently ordered pizza size.
-Top 5 Pizza Types: Listed the top 5 most ordered pizza types by volume (led by The Classic Deluxe).
-Intermediate Tier
-Category-wise Quantities: Found the total quantity ordered across each pizza category (Classic leading with 14,888 units).
-Order Distribution by Hour: Extracted order timestamps to uncover peak operational hours (massive spikes at 12:00 PM and 1:00 PM).
-Category Distribution: Counted the distinct number of pizza types available per category.
-Average Daily Orders: Used a subquery framework to calculate the average volume of pizzas ordered per day (~138 pizzas/day).
-Top Revenue Items: Determined the top 3 best-selling pizzas strictly by revenue generation (Thai Chicken, Barbecue Chicken, and California Chicken).
-Advanced & Expert Tier
-Revenue Percentage Contribution: Calculated each category's exact financial contribution relative to grand total revenue using subquery aggregations.
-Cumulative Revenue Over Time: Utilized window functions (SUM() OVER (ORDER BY date)) to track running daily revenue growth.
-Category Rankings (Window Functions): Deployed RANK() OVER (PARTITION BY category ...) to isolate the top 3 revenue-generating pizzas within each specific category.
-Market Basket Analysis (Self-Joins): Engineered a multi-table self-join with strict inequality filters (od1.pizza_id < od2.pizza_id) to map co-purchased product pairs (e.g., Hawaiian and Thai Chicken bought together 319 times) for combo-deal optimization.
-Dynamic Pricing Simulation (Control Flow): Modeled a hypothetical 15% off afternoon "Happy Hour" using conditional CASE WHEN logic embedded inside aggregations, projecting annual revenue shifts.
-Technical SQL Skills Demonstrated
-Multi-Table Joins: Connecting up to 4 normalized tables simultaneously using inner joins.
-Window Functions: Utilizing RANK(), PARTITION BY, and cumulative running sums (SUM() OVER).
-Self-Joins & Inequality Constraints: Handling complex row-to-row matching within the same table.
-Conditional Control Flow: Using CASE WHEN expressions for "what-if" financial simulations.
-Subqueries & CTEs: Breaking complex calculations down into modular, maintainable logic blocks.
+This project focuses on analysing pizza-restaurant sales data using SQL to identify meaningful business insights and understand sales performance.
+
+Using relational database concepts and advanced SQL queries, the project investigates revenue generation, customer ordering patterns, product performance, category-wise sales, and time-based demand.
+
+The objective is to transform raw transactional records into structured information that can support business analysis and operational decision-making.
+
+## Project Objectives
+
+- Analyse overall sales and revenue performance.
+- Identify the most frequently ordered pizza products.
+- Determine revenue contribution across product categories.
+- Examine order distribution by time of day.
+- Identify top-performing products based on revenue.
+- Analyse product combinations using self-joins.
+- Perform cumulative revenue and ranking analysis.
+- Explore hypothetical promotional pricing scenarios.
+
+## Technology Stack
+
+| Technology | Application |
+|---|---|
+| MySQL | Relational database management |
+| SQL | Data extraction and analysis |
+| MySQL Workbench | Query execution and database management |
+| Aggregate Functions | Sales and revenue calculations |
+| Joins | Multi-table data integration |
+| CTEs | Structured analytical queries |
+| Window Functions | Ranking and cumulative analysis |
+
+## Database Structure
+
+The project works with four main relational tables:
+
+| Table | Description |
+|---|---|
+| `orders` | Order identifiers, dates and times |
+| `order_details` | Individual items and quantities within orders |
+| `pizzas` | Pizza sizes, identifiers and prices |
+| `pizza_types` | Pizza names, categories and ingredients |
+
+### Database Relationship
+
+```text
+       ORDERS
+          |
+          | order_id
+          |
+    ORDER_DETAILS
+       /      \
+      /        \
+  pizza_id   pizza_id
+    /            \
+ PIZZAS ---------
+    |
+    | pizza_type_id
+    |
+ PIZZA_TYPES
+```
+
+## SQL Analysis Performed
+
+### 1. Basic Sales Analysis
+
+- Total number of orders.
+- Total quantity of pizzas sold.
+- Overall revenue generation.
+- Average number of pizzas ordered per day.
+
+### 2. Product Performance Analysis
+
+- Most frequently ordered pizza types.
+- Top five pizzas based on revenue.
+- Most popular pizza sizes.
+- Category-wise sales distribution.
+
+### 3. Time-Based Analysis
+
+- Hourly order distribution.
+- Daily sales trends.
+- Identification of peak ordering periods.
+
+### 4. Revenue Analysis
+
+- Category-wise revenue contribution.
+- Product-level revenue comparison.
+- Cumulative revenue using SQL window functions.
+
+### 5. Advanced SQL Analysis
+
+- Ranking products within categories.
+- Common Table Expressions (CTEs).
+- Subqueries and conditional logic.
+- Self-joins for identifying frequently purchased pizza combinations.
+- Hypothetical discount analysis using CASE statements.
+
+## Key Findings
+
+The analysed dataset produced the following results:
+
+| Metric | Result |
+|---|---:|
+| Total Orders | 21,350 |
+| Total Revenue | $817,860.05 |
+| Average Pizzas Ordered Per Day | Approximately 138 |
+| Most Popular Size | Large |
+| Highest-Priced Pizza | The Greek Pizza ($35.95) |
+| Leading Category by Quantity | Classic |
+
+Additional observations:
+
+- Classic Deluxe is among the most frequently ordered pizza types.
+- Thai Chicken, Barbecue Chicken, and California Chicken are among the leading revenue-generating products.
+- Lunch hours around 12 PM and 1 PM show strong order activity.
+- Self-join analysis identifies frequently purchased pizza combinations.
+
+## Analytical Workflow
+
+```text
+       Raw Sales Data
+              |
+              v
+      Database Loading
+              |
+              v
+       Data Exploration
+              |
+              v
+       SQL Joins & Queries
+              |
+              v
+       Sales Aggregation
+              |
+              v
+      Product Performance
+              |
+              v
+       Revenue Analysis
+              |
+              v
+      Advanced SQL Analysis
+              |
+              v
+       Business Insights
+```
+
+## Repository Structure
+
+```text
+Pizza-Sales-SQL-Analysis/
+│
+├── README.md
+│
+└── pizza-sales-sql-analysis-main/
+    ├── Dataset Files
+    ├── SQL Query Files
+    └── Supporting Project Files
+```
+
+## How to Run the Project
+
+### Prerequisites
+
+- MySQL Server
+- MySQL Workbench
+- Project dataset files
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/Anuj-Namdeo/Pizza-Sales-SQL-Analysis.git
+```
+
+### Step 2: Navigate to the Project
+
+```bash
+cd Pizza-Sales-SQL-Analysis
+```
+
+### Step 3: Import the Dataset
+
+- Open MySQL Workbench.
+- Create or select a database.
+- Import the supplied dataset.
+- Verify that all four relational tables are available.
+
+### Step 4: Execute SQL Queries
+
+Open the SQL scripts provided in the project and execute the queries in the appropriate order.
+
+Review the outputs to understand sales trends, product performance, and revenue distribution.
+
+## Skills Demonstrated
+
+- Relational Database Management
+- SQL Query Development
+- Data Aggregation
+- Multi-table Joins
+- Subqueries and CTEs
+- Window Functions
+- Self-Joins
+- Business Intelligence
+- Revenue Analysis
+- Data-Driven Decision Making
+
+## Future Improvements
+
+- Develop an interactive Power BI dashboard.
+- Perform deeper customer and ordering-pattern analysis if customer-level data becomes available.
+- Explore product recommendation opportunities.
+- Analyse weekday versus weekend sales.
+- Optimise query execution using indexing and execution plans.
+- Extend promotional analysis with additional business assumptions.
+
+---
+
+**Developed by Anuj Namdeo**  
+[GitHub Profile](https://github.com/Anuj-Namdeo)
